@@ -4,7 +4,7 @@ CoffeeFlow combina sesiones de enfoque, gestión de proyectos y progreso persona
 
 ## Estado actual
 
-Este repositorio contiene el primer incremento de Fundamentos:
+Este repositorio incluye:
 
 - autenticación con Laravel Fortify;
 - espacios de trabajo personales y de equipo;
@@ -12,11 +12,14 @@ Este repositorio contiene el primer incremento de Fundamentos:
 - invitaciones, cambio de espacio y autorización mediante Policies;
 - creación atómica del usuario, su espacio personal y la membresía propietaria.
 - proyectos Kanban con creación autorizada, listado paginado y aislamiento por espacio;
-- tablero inicial creado atómicamente con columnas de estado estables.
+- tablero inicial creado atómicamente con columnas de estado estables;
+- configuración del tablero por `manager` o superiores: renombrar columnas, definir o limpiar límites WIP, añadir columnas con las categorías existentes y eliminar columnas vacías conservando al menos una columna `done`;
+- tareas con creación, movimiento entre columnas con límite WIP, edición, archivo y finalización explícita;
+- sesiones de enfoque con inicio, pausa, reanudación, confirmación por heartbeat, finalización e interrupción con tiempo verificado en el servidor.
 
-Los tableros, tareas, sesiones de enfoque y gamificación todavía no están implementados.
+La gamificación (XP, rachas y logros) todavía no está implementada.
 
-La política inicial permite ver proyectos a cualquier miembro del espacio y crearlos a los roles `owner`, `admin` y `manager`. Los permisos específicos por proyecto se incorporarán cuando exista colaboración a ese nivel.
+La política inicial permite ver proyectos a cualquier miembro del espacio y crearlos o editar sus tableros a los roles `owner`, `admin` y `manager`. Los permisos específicos por proyecto se incorporarán cuando exista colaboración a ese nivel.
 
 ## Desarrollo local
 
@@ -42,4 +45,4 @@ npm run types:check
 npm run build
 ```
 
-Las pruebas usan SQLite en memoria para aislar cada caso. Las restricciones específicas de PostgreSQL deberán cubrirse además con pruebas de integración cuando se incorporen sesiones de enfoque y su índice único parcial.
+Las pruebas usan SQLite en memoria para aislar cada caso. Las restricciones específicas de PostgreSQL (como los índices únicos parciales de las sesiones de enfoque) deberán cubrirse además con pruebas de integración.

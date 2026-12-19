@@ -4,7 +4,7 @@ CoffeeFlow combina sesiones de enfoque, gestión de proyectos y progreso persona
 
 ## Estado actual
 
-Este repositorio contiene el primer incremento de Fundamentos:
+Este repositorio incluye:
 
 - autenticación con Laravel Fortify;
 - espacios de trabajo personales y de equipo;
@@ -12,9 +12,10 @@ Este repositorio contiene el primer incremento de Fundamentos:
 - invitaciones, cambio de espacio y autorización mediante Policies;
 - creación atómica del usuario, su espacio personal y la membresía propietaria.
 - proyectos Kanban con creación autorizada, listado paginado y aislamiento por espacio;
-- tablero inicial creado atómicamente con columnas de estado estables.
-
-Los tableros, tareas, sesiones de enfoque y gamificación todavía no están implementados.
+- tablero inicial creado atómicamente con columnas de estado estables;
+- tareas con creación, movimiento entre columnas con límite WIP, edición, archivo y finalización explícita;
+- sesiones de enfoque con inicio, pausa, reanudación, confirmación por heartbeat, finalización e interrupción con tiempo verificado en el servidor;
+- gamificación personal con XP por minuto confirmado de sesiones completadas, racha diaria de días consecutivos con al menos una sesión completada y catálogo fijo de logros visible en el dashboard.
 
 La política inicial permite ver proyectos a cualquier miembro del espacio y crearlos a los roles `owner`, `admin` y `manager`. Los permisos específicos por proyecto se incorporarán cuando exista colaboración a ese nivel.
 
@@ -42,4 +43,4 @@ npm run types:check
 npm run build
 ```
 
-Las pruebas usan SQLite en memoria para aislar cada caso. Las restricciones específicas de PostgreSQL deberán cubrirse además con pruebas de integración cuando se incorporen sesiones de enfoque y su índice único parcial.
+Las pruebas usan SQLite en memoria para aislar cada caso. Las restricciones específicas de PostgreSQL (como los índices únicos parciales de las sesiones de enfoque) deberán cubrirse además con pruebas de integración.

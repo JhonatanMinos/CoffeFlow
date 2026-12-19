@@ -1,7 +1,7 @@
-import { Form } from "@inertiajs/react";
-import { useState } from "react";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
+import { Form } from '@inertiajs/react';
+import { useState } from 'react';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogClose,
@@ -11,10 +11,10 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { archive, update } from "@/routes/tasks";
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { archive, update } from '@/routes/tasks';
 
 type Task = {
     id: number;
@@ -74,9 +74,12 @@ export default function TaskCardActions({
                                 {({ errors, processing }) => (
                                     <>
                                         <DialogHeader>
-                                            <DialogTitle>Editar tarea</DialogTitle>
+                                            <DialogTitle>
+                                                Editar tarea
+                                            </DialogTitle>
                                             <DialogDescription>
-                                                Actualiza el título o la descripción de esta tarea.
+                                                Actualiza el título o la
+                                                descripción de esta tarea.
                                             </DialogDescription>
                                         </DialogHeader>
 
@@ -88,7 +91,9 @@ export default function TaskCardActions({
 
                                         <div className="grid gap-4">
                                             <div className="grid gap-2">
-                                                <Label htmlFor={`task-edit-title-${task.id}`}>
+                                                <Label
+                                                    htmlFor={`task-edit-title-${task.id}`}
+                                                >
                                                     Título
                                                 </Label>
                                                 <Input
@@ -97,7 +102,9 @@ export default function TaskCardActions({
                                                     defaultValue={task.title}
                                                     maxLength={160}
                                                     required
-                                                    aria-invalid={Boolean(errors.title)}
+                                                    aria-invalid={Boolean(
+                                                        errors.title,
+                                                    )}
                                                     aria-describedby={
                                                         errors.title
                                                             ? `task-edit-title-error-${task.id}`
@@ -112,16 +119,22 @@ export default function TaskCardActions({
                                             </div>
 
                                             <div className="grid gap-2">
-                                                <Label htmlFor={`task-edit-description-${task.id}`}>
+                                                <Label
+                                                    htmlFor={`task-edit-description-${task.id}`}
+                                                >
                                                     Descripción (opcional)
                                                 </Label>
                                                 <textarea
                                                     id={`task-edit-description-${task.id}`}
                                                     name="description"
-                                                    defaultValue={task.description ?? ""}
+                                                    defaultValue={
+                                                        task.description ?? ''
+                                                    }
                                                     maxLength={5000}
                                                     rows={4}
-                                                    aria-invalid={Boolean(errors.description)}
+                                                    aria-invalid={Boolean(
+                                                        errors.description,
+                                                    )}
                                                     aria-describedby={
                                                         errors.description
                                                             ? `task-edit-description-error-${task.id}`
@@ -147,8 +160,13 @@ export default function TaskCardActions({
                                                     Cancelar
                                                 </Button>
                                             </DialogClose>
-                                            <Button type="submit" disabled={processing}>
-                                                {processing ? "Guardando…" : "Guardar cambios"}
+                                            <Button
+                                                type="submit"
+                                                disabled={processing}
+                                            >
+                                                {processing
+                                                    ? 'Guardando…'
+                                                    : 'Guardar cambios'}
                                             </Button>
                                         </DialogFooter>
                                     </>
@@ -181,11 +199,14 @@ export default function TaskCardActions({
                                 {({ errors, processing }) => (
                                     <>
                                         <DialogHeader>
-                                            <DialogTitle>¿Archivar esta tarea?</DialogTitle>
+                                            <DialogTitle>
+                                                ¿Archivar esta tarea?
+                                            </DialogTitle>
                                             <DialogDescription>
-                                                “{task.title}” dejará de aparecer en el tablero
-                                                activo. Sus datos, sesiones de enfoque y demás
-                                                historial se conservarán.
+                                                “{task.title}” dejará de
+                                                aparecer en el tablero activo.
+                                                Sus datos, sesiones de enfoque y
+                                                demás historial se conservarán.
                                             </DialogDescription>
                                         </DialogHeader>
 
@@ -205,8 +226,13 @@ export default function TaskCardActions({
                                                     Cancelar
                                                 </Button>
                                             </DialogClose>
-                                            <Button type="submit" disabled={processing}>
-                                                {processing ? "Archivando…" : "Confirmar archivo"}
+                                            <Button
+                                                type="submit"
+                                                disabled={processing}
+                                            >
+                                                {processing
+                                                    ? 'Archivando…'
+                                                    : 'Confirmar archivo'}
                                             </Button>
                                         </DialogFooter>
                                     </>

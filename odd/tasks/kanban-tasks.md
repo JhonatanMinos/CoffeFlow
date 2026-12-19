@@ -161,7 +161,7 @@ Las tareas son la base necesaria para vincular posteriormente sesiones de enfoqu
 - Nueva cadena basada en `83f9339`: tracker `feature/kanban-tasks-chain` en `2a83c02`; KT-01 `feature/kanban-tasks-chain-01-create-display` en `cbc44c8`; KT-02 `feature/kanban-tasks-chain-02-move-wip` en `9cf8509`; KT-03 `feature/kanban-tasks-chain-03-complete` en `b147a42` antes de este registro.
 - Diff verificado por límites: tracker 111 líneas autorales; KT-01 610; KT-02 518; KT-03 371 antes de este registro y 383 incluyéndolo. Los diffs incluyen las actualizaciones de evidencia ODD correspondientes. KT-01 y KT-02 mantienen la excepción de tamaño aceptada para sus unidades verticales cohesivas.
 - No se crearon PRs: `gh` no está disponible y su instalación fue rechazada. La creación queda pendiente y manual; las URLs de comparación exactas son:
-  - Tracker: https://github.com/JhonatanMinos/CoffeFlow/compare/main...feature/kanban-tasks-chain?expand=1
-  - KT-01: https://github.com/JhonatanMinos/CoffeFlow/compare/feature/kanban-tasks-chain...feature/kanban-tasks-chain-01-create-display?expand=1
-  - KT-02: https://github.com/JhonatanMinos/CoffeFlow/compare/feature/kanban-tasks-chain-01-create-display...feature/kanban-tasks-chain-02-move-wip?expand=1
-  - KT-03: https://github.com/JhonatanMinos/CoffeFlow/compare/feature/kanban-tasks-chain-02-move-wip...feature/kanban-tasks-chain-03-complete?expand=1
+    - Tracker: https://github.com/JhonatanMinos/CoffeFlow/compare/main...feature/kanban-tasks-chain?expand=1
+    - KT-01: https://github.com/JhonatanMinos/CoffeFlow/compare/feature/kanban-tasks-chain...feature/kanban-tasks-chain-01-create-display?expand=1
+    - KT-02: https://github.com/JhonatanMinos/CoffeFlow/compare/feature/kanban-tasks-chain-01-create-display...feature/kanban-tasks-chain-02-move-wip?expand=1
+    - KT-03: https://github.com/JhonatanMinos/CoffeFlow/compare/feature/kanban-tasks-chain-02-move-wip...feature/kanban-tasks-chain-03-complete?expand=1

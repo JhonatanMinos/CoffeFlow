@@ -2,6 +2,7 @@
 
 namespace App\Actions\Focus;
 
+use App\Actions\Gamification\SyncGamification;
 use App\Models\FocusSession;
 use App\Models\FocusSessionInterval;
 use App\Models\User;
@@ -98,6 +99,10 @@ class CloseFocusSession
                 'status' => $completed ? 'completed' : 'interrupted',
                 'ended_at' => $endedAt,
             ]);
+
+            if ($completed) {
+                app(SyncGamification::class)->handle($user);
+            }
 
             return true;
         });

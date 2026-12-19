@@ -115,6 +115,7 @@ class ProjectController extends Controller
                     ]),
                 ]),
             ],
+            'canConfigureBoard' => Gate::allows('update', $projectModel),
             'canCreateTask' => Gate::allows('create', [Task::class, $projectModel]),
             'canEditTasks' => Gate::allows('update', [Task::class, $projectModel]),
             'canArchiveTasks' => Gate::allows('archive', [Task::class, $projectModel]),

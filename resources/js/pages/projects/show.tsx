@@ -1,5 +1,6 @@
 import { Form, Head, usePage } from '@inertiajs/react';
 import { CircleDashed, Plus } from 'lucide-react';
+import BoardConfiguration from '@/components/boards/board-configuration';
 import FocusSessionControls from '@/components/focus/focus-session-controls';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
@@ -38,6 +39,7 @@ type Props = {
     canCompleteTasks: boolean;
     canEditTasks: boolean;
     canArchiveTasks: boolean;
+    canConfigureBoard: boolean;
     activeFocusSession: ActiveFocusSession | null;
 };
 
@@ -48,6 +50,7 @@ export default function ProjectShow({
     canCompleteTasks,
     canEditTasks,
     canArchiveTasks,
+    canConfigureBoard,
     activeFocusSession,
 }: Props) {
     const { currentWorkspace } = usePage().props;
@@ -65,7 +68,30 @@ export default function ProjectShow({
             <div className="flex min-h-0 flex-1 flex-col gap-6 p-4">
                 <div className="flex items-start justify-between gap-4">
                     <Heading title={project.name} description={board.name} />
-                    <Badge variant="secondary">Kanban</Badge>
+                    <div className="flex items-center gap-2">
+                        {canConfigureBoard && currentWorkspace ? (
+                            <BoardConfiguration
+                                currentWorkspace={currentWorkspace.slug}
+                                project={project.slug}
+                                columns={board.columns.map(
+                                    ({
+                                        id,
+                                        name,
+                                        category,
+                                        position,
+                                        wipLimit,
+                                    }) => ({
+                                        id,
+                                        name,
+                                        category,
+                                        position,
+                                        wipLimit,
+                                    }),
+                                )}
+                            />
+                        ) : null}
+                        <Badge variant="secondary">Kanban</Badge>
+                    </div>
                 </div>
 
                 <FocusSessionControls

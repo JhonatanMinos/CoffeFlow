@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Boards\BoardColumnController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Focus\FocusSessionController;
 use App\Http\Controllers\Projects\ProjectController;
@@ -23,6 +24,9 @@ Route::prefix('{current_workspace}')
         Route::get('projects', [ProjectController::class, 'index'])->name('projects.index');
         Route::post('projects', [ProjectController::class, 'store'])->name('projects.store');
         Route::get('projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+        Route::post('projects/{project}/board/columns', [BoardColumnController::class, 'store'])->name('board-columns.store');
+        Route::put('projects/{project}/board/columns/{column}', [BoardColumnController::class, 'update'])->name('board-columns.update');
+        Route::delete('projects/{project}/board/columns/{column}', [BoardColumnController::class, 'destroy'])->name('board-columns.destroy');
         Route::post('projects/{project}/tasks', [TaskController::class, 'store'])->name('tasks.store');
         Route::put('projects/{project}/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
         Route::delete('projects/{project}/tasks/{task}', [TaskController::class, 'archive'])->name('tasks.archive');

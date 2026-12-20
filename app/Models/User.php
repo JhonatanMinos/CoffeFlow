@@ -34,6 +34,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property-read Collection<int, Workspace> $ownedWorkspaces
  * @property-read Collection<int, WorkspaceMember> $workspaceMemberships
  * @property-read Collection<int, Workspace> $workspaces
+ * @property-read Collection<int, UserAchievement> $achievements
  */
 #[Fillable(['name', 'email', 'password', 'current_workspace_id'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
@@ -60,5 +61,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function createdProjects(): HasMany
     {
         return $this->hasMany(Project::class, 'created_by');
+    }
+
+    /** @return HasMany<UserAchievement, $this> */
+    public function achievements(): HasMany
+    {
+        return $this->hasMany(UserAchievement::class);
     }
 }

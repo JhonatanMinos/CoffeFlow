@@ -27,7 +27,9 @@ class TaskFactory extends Factory
     public function configure(): static
     {
         return $this->afterMaking(function (Task $task): void {
-            if ($task->column_id !== null) {
+            $columnId = $task->getAttribute('column_id');
+
+            if ($columnId !== null) {
                 return;
             }
 

@@ -9,7 +9,13 @@ use Illuminate\Support\Facades\DB;
 
 class RecordFocusSessionHeartbeat
 {
-    /** @return array{status: string, confirmedAt: ?string, intervalStartedAt: ?string, confirmedSeconds?: int, targetDurationSeconds?: int|null} | null */
+    /**
+     * @return (
+     *     array{status: 'invalid'}
+     *     | array{status: 'paused', confirmedAt: null, intervalStartedAt: null, confirmedSeconds: int, targetDurationSeconds: int|null}
+     *     | array{status: 'running'|'paused', confirmedAt: string, intervalStartedAt: string, confirmedSeconds: int, targetDurationSeconds: int|null}
+     * )|null
+     */
     public function handle(User $user, int $sessionId): ?array
     {
         return DB::transaction(function () use ($user, $sessionId): ?array {

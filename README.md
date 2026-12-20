@@ -15,9 +15,8 @@ Este repositorio incluye:
 - tablero inicial creado atómicamente con columnas de estado estables;
 - configuración del tablero por `manager` o superiores: renombrar columnas, definir o limpiar límites WIP, añadir columnas con las categorías existentes y eliminar columnas vacías conservando al menos una columna `done`;
 - tareas con creación, movimiento entre columnas con límite WIP, edición, archivo y finalización explícita;
-- sesiones de enfoque con inicio, pausa, reanudación, confirmación por heartbeat, finalización e interrupción con tiempo verificado en el servidor.
-
-La gamificación (XP, rachas y logros) todavía no está implementada.
+- sesiones de enfoque con inicio, pausa, reanudación, confirmación por heartbeat, finalización e interrupción con tiempo verificado en el servidor;
+- gamificación personal con XP por minuto confirmado de sesiones completadas, racha diaria de días consecutivos con al menos una sesión completada y catálogo fijo de logros visible en el dashboard.
 
 La política inicial permite ver proyectos a cualquier miembro del espacio y crearlos o editar sus tableros a los roles `owner`, `admin` y `manager`. Los permisos específicos por proyecto se incorporarán cuando exista colaboración a ese nivel.
 

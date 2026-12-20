@@ -64,6 +64,7 @@ export default defineConfig({
         singleAttributePerLine: false,
         htmlWhitespaceSensitivity: 'css',
         ignorePatterns: [
+            '.atl/**',
             '.github/**',
             'composer.json',
             'resources/js/components/ui/*',

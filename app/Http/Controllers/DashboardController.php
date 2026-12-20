@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Gamification\SyncGamification;
+use App\Models\User;
 use App\Models\WorkspaceInvitation;
 use App\Queries\Focus\ActiveFocusSession as ActiveFocusSessionQuery;
 use Illuminate\Http\Request;
@@ -10,10 +12,16 @@ use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function __invoke(Request $request, ActiveFocusSessionQuery $activeFocusSessionQuery): Response
-    {
-        $email = strtolower($request->user()->email);
-        $activeFocusSession = $activeFocusSessionQuery->forOwner($request->user());
+    public function __invoke(
+        Request $request,
+        ActiveFocusSessionQuery $activeFocusSessionQuery,
+        SyncGamification $syncGamification,
+    ): Response {
+        $user = $request->user();
+        abort_if(! $user instanceof User, 403);
+
+        $email = strtolower($user->email);
+        $activeFocusSession = $activeFocusSessionQuery->forOwner($user);
 
         $pendingInvitations = WorkspaceInvitation::query()
             ->with(['inviter', 'workspace'])
@@ -36,6 +44,7 @@ class DashboardController extends Controller
         return Inertia::render('dashboard', [
             'pendingInvitations' => $pendingInvitations,
             'activeFocusSession' => $activeFocusSession,
+            'gamification' => $syncGamification->handle($user),
         ]);
     }
 }

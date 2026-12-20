@@ -111,12 +111,12 @@ El tablero necesita acciones cotidianas de mantenimiento sin romper la atribuci�
 
 **Resultado tras una pasada de slicing:**
 
-| Corte | Rama local | Commit | Altas + bajas, incluido tracker |
-| --- | --- | --- | --- |
-| Edición | `feature/task-edit-archive-01-edit` | `653e5e4` | 287 + 0 = 287 |
-| Archivo | `feature/task-edit-archive-02-archive` | `44aea79` | 339 + 26 = 365 |
-| Interfaz | `feature/task-edit-archive-03-ui` | `21b3105` | 243 + 7 = 250 |
-| Corrección de mensajes | `feature/task-edit-archive-04-validation` | `457f914` | 66 + 0 = 66 |
+| Corte                  | Rama local                                | Commit    | Altas + bajas, incluido tracker |
+| ---------------------- | ----------------------------------------- | --------- | ------------------------------- |
+| Edición                | `feature/task-edit-archive-01-edit`       | `653e5e4` | 287 + 0 = 287                   |
+| Archivo                | `feature/task-edit-archive-02-archive`    | `44aea79` | 339 + 26 = 365                  |
+| Interfaz               | `feature/task-edit-archive-03-ui`         | `21b3105` | 243 + 7 = 250                   |
+| Corrección de mensajes | `feature/task-edit-archive-04-validation` | `457f914` | 66 + 0 = 66                     |
 
 **Dependencias:** `f491ae3 -> 653e5e4 -> 44aea79 -> 21b3105 -> f0fb2aa -> 457f914`. El cuarto corte reúne la corrección y su cierre de pruebas sobre la interfaz; conserva las tres ramas previas sin reescribirlas. No hay ramas publicadas ni PR de este incremento.
 

@@ -23,10 +23,14 @@ class ActiveFocusSession
 
         $openInterval = $session->intervals->first(fn ($interval) => $interval->ended_at === null);
         $latestInterval = $session->intervals->sortByDesc('started_at')->first();
-        $lastConfirmedAt = $openInterval?->last_confirmed_at
-            ?? $openInterval?->started_at
-            ?? $latestInterval?->last_confirmed_at
-            ?? $latestInterval?->ended_at;
+
+        if ($openInterval !== null) {
+            $lastConfirmedAt = $openInterval->last_confirmed_at ?? $openInterval->started_at;
+        } elseif ($latestInterval !== null) {
+            $lastConfirmedAt = $latestInterval->last_confirmed_at ?? $latestInterval->ended_at;
+        } else {
+            $lastConfirmedAt = null;
+        }
 
         return [
             'id' => $session->id,

@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -16,11 +16,11 @@ use Illuminate\Support\Carbon;
  * @property int $created_by
  * @property string $title
  * @property string|null $description
- * @property Carbon|null $archived_at
- * @property Carbon|null $completed_at
+ * @property CarbonImmutable|null $archived_at
+ * @property CarbonImmutable|null $completed_at
  * @property int|null $completed_by
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
  * @property-read Project $project
  * @property-read BoardColumn $column
  * @property-read User $creator

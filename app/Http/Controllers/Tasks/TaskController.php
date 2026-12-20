@@ -55,7 +55,11 @@ class TaskController extends Controller
         $project = $workspace->projects()->where('slug', $projectSlug)->firstOrFail();
         $task = $project->tasks()->whereKey($taskId)->firstOrFail();
         Gate::authorize('update', [Task::class, $project]);
-        $updateTask->handle($task, $request->validated());
+        $validated = $request->validated();
+        $updateTask->handle($task, [
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? null,
+        ]);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Tarea actualizada.')]);
 
